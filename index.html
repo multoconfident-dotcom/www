@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine apingg 🤸‍♂️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+    background:linear-gradient(135deg,#ff6ec7,#a855f7,#ff4d6d);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    padding:20px;
+}
+
+/* Floating Hearts */
+.heart{
+    position:fixed;
+    top:-10px;
+    color:rgba(255,255,255,0.6);
+    animation:fall linear infinite;
+    z-index:0;
+}
+
+@keyframes fall{
+    to{ transform:translateY(110vh); }
+}
+
+/* Main Card */
+.card{
+    position:relative;
+    backdrop-filter:blur(15px);
+    background:rgba(255,255,255,0.15);
+    padding:40px;
+    border-radius:25px;
+    text-align:center;
+    width:100%;
+    max-width:500px;
+    box-shadow:0 8px 30px rgba(0,0,0,0.3);
+    animation:fadeIn 1.2s ease forwards;
+    z-index:1;
+}
+
+.message-card{
+    margin-top:20px;
+    backdrop-filter:blur(20px);
+    background:rgba(255,255,255,0.2);
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.3);
+    animation:fadeIn 1s ease forwards;
+}
+
+h1{
+    font-size:28px;
+    margin-bottom:10px;
+}
+
+h2{
+    font-size:15px;
+    font-weight:300;
+    margin-bottom:20px;
+}
+
+#typing{
+    min-height:50px;
+    font-size:14px;
+    margin-bottom:20px;
+}
+
+/* Button */
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#ff4d6d;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+    background:#ffe4f1;
+}
+
+/* Mini Game */
+.game{ margin-top:20px; }
+
+.emoji{
+    font-size:28px;
+    cursor:pointer;
+    margin:8px;
+    display:inline-block;
+    transition:0.3s;
+}
+
+.emoji:hover{ transform:scale(1.4); }
+
+.hidden{ display:none; }
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+@media(max-width:600px){
+    h1{font-size:22px;}
+    .card{padding:25px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Happy Valentine apingg 🤸‍♂️</h1>
+    <h2>Aku ada sesuatu buat kamu...</h2>
+
+    <div id="typing"></div>
+
+    <!-- Mini Game -->
+    <div class="game" id="game">
+        <p style="margin-bottom:10px;">Cari dan klik emoji 🎧 sebanyak 5 kali dulu yaa 🤗</p>
+        <div id="emojiContainer"></div>
+    </div>
+
+    <div style="margin-top:20px;" class="hidden" id="btnContainer">
+        <button onclick="showMessage()">Klik Untuk Lihat Pesan</button>
+    </div>
+
+    <!-- CARD UCAPAN -->
+    <div id="finalMessage" class="hidden message-card">
+        <p style="font-size:14px; line-height:1.6; margin-bottom:20px;">
+            jujur ya… dari sekian banyak kebetulan yang terjadi,
+            aku seneng banget bisa kenal kamu.
+            Senyum kamu bikin suasana jadi hangat, cara kamu ngobrol lucu tauu. Aku nggak tahu ke depannya gimana, tapi yang jelas aku senang bisa kenal kamu.  
+            Obrolan kita mungkin masih awal,  
+            tapi entah kenapa rasanya beda.  
+
+            Kamu itu tipe orang yang bikin hari biasa jadi terasa seru.  
+            Bikin senyum tanpa sadar. 
+            kamu tau nggak? Dari sekian banyak orang, kamu yang paling bikin aku penasaran. 
+            Aku harap sih kamu ga bosen ngobrol sama aku yaa. 
+
+            Kalau hari ini spesial,  
+            mungkin bukan cuma karena Valentine,  
+            tapi karena ada kamu yang lagi baca ini aseekk😝 
+
+            musik yang kamu suka juga keren-keren, jadi aku sempetin buat nyari lagu yang kamu sukaa,
+            dan aku harap hari kamu selalu menyenangkan yaa! 🤗 musekkk 🤸‍♂️
+
+
+
+
+            nyalakan musik klik di bawah yaa!🤸‍♂️
+        </p>
+
+        <!-- SPOTIFY EMBED - Folded Kehlani -->
+        <iframe style="border-radius:12px"
+        src="https://open.spotify.com/embed/track/0P3YLLto0LmRo7z6o0Cyz9?si=2c3209b20fe747b1"
+        width="100%"
+        height="152"
+        frameborder="0"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy">
+        </iframe>
+
+    </div>
+</div>
+
+<script>
+
+/* Floating Hearts */
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="❤";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=Math.random()*15+10+"px";
+    heart.style.animationDuration=Math.random()*3+4+"s";
+    document.body.appendChild(heart);
+    setTimeout(()=>{heart.remove();},7000);
+}
+setInterval(createHeart,500);
+
+/* Typing Effect */
+const text="Kadang hal sederhana kayak chat kamu aja bisa bikin mood naik.";
+let i=0;
+function typing(){
+    if(i<text.length){
+        document.getElementById("typing").innerHTML+=text.charAt(i);
+        i++;
+        setTimeout(typing,40);
+    }
+}
+typing();
+
+/* Mini Game */
+const container=document.getElementById("emojiContainer");
+let count=0;
+
+function generateEmoji(){
+    container.innerHTML="";
+    const emojis=["🎮","🎵","🎧","🎧","🎧","🍕","📱","🎬","🎧","☕","🎧"];
+    emojis.sort(()=>0.5-Math.random());
+    emojis.forEach(e=>{
+        const span=document.createElement("span");
+        span.classList.add("emoji");
+        span.innerText=e;
+        span.onclick=()=>{
+            if(e==="🎧"){
+                count++;
+                span.style.opacity="0.3";
+                if(count>=5){
+                    document.getElementById("btnContainer").classList.remove("hidden");
+                    document.getElementById("game").classList.add("hidden");
+                }
+            }
+        }
+        container.appendChild(span);
+    });
+}
+generateEmoji();
+
+/* Show Message */
+function showMessage(){
+    document.getElementById("finalMessage").classList.remove("hidden");
+    document.getElementById("btnContainer").classList.add("hidden");
+}
+
+</script>
+
+</body>
+</html>
